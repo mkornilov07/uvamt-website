@@ -136,7 +136,7 @@ export default function TeamPage() {
                         }}
                         transition={{duration: 0.6}}
                     >
-                        UVAMT is lead by a group of passionate UVA Math students who are dedicated to providing a fun and competitive experience to high school students interested in mathematics.
+                        UVAMT is led by a group of passionate UVA students who are dedicated to providing a fun and competitive experience to high school students interested in mathematics.
                     </motion.p>
                 </div>
             </motion.section>
