@@ -4,9 +4,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { schedule } from "@/data/schedule";
-import { sponsors } from "@/data/sponsors";
-import { getRegistrationContent } from "@/data/registration";
+import { event } from "@/data/event";
+import { pastSponsors } from "@/data/sponsors";
+import { preRegistration } from "@/data/registration";
 
 
 export default function HomePage() {
@@ -46,6 +46,7 @@ export default function HomePage() {
                     >
                         Collaborate. Learn. Compete.
                     </motion.p>
+                    <p className="mt-4 text-lg text-white">{event.date}</p>
                 </div>
             </div>
 
@@ -251,38 +252,22 @@ export default function HomePage() {
                         transition={{ duration: 0.8 }}
                         viewport={{ once: true }}
                     >
-                        Event Schedule
+                        2027 Schedule
                     </motion.h2>
 
                     <motion.div
-                        className="bg-white shadow-lg rounded-lg overflow-hidden divide-y divide-gray-200"
+                        className="bg-white shadow-lg rounded-lg px-6 py-4 text-center text-gray-800"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                         viewport={{ once: true }}
                     >
-                        {schedule.map(({ time, activity }, idx) => (
-                            <motion.div
-                                key={time}
-                                className={`flex items-center gap-x-4 px-6 py-4 ${
-                                    idx % 2 === 0 ? "bg-gray-50" : "bg-white"
-                                }`}
-                                initial={{ opacity: 0, x: -20 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.6, delay: idx * 0.1 + 0.2 }}
-                                viewport={{ once: true }}
-                            >
-          <span className="w-24 flex-shrink-0 font-medium text-blue-600">
-            {time}
-          </span>
-                                <span className="text-gray-800">{activity}</span>
-                            </motion.div>
-                        ))}
+                        The 2027 schedule is to be announced.
                     </motion.div>
                 </div>
             </section>
 
-            {/* Secure Your Spot */}
+            {/* Pre-registration */}
             <section id="register" className="py-12 bg-gray-50 px-4">
                 <motion.div
                     className="max-w-xl mx-auto bg-white shadow-lg rounded-lg p-8 space-y-6"
@@ -291,56 +276,42 @@ export default function HomePage() {
                     transition={{ duration: 0.8 }}
                     viewport={{ once: true }}
                 >
-                    {(() => {
-                        const reg = getRegistrationContent();
+                    <motion.h2
+                        className="text-3xl font-semibold text-center text-gray-900"
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2, duration: 0.6 }}
+                        viewport={{ once: true }}
+                    >
+                        {preRegistration.title}
+                    </motion.h2>
 
-                        return (
-                            <>
-                                <motion.h2
-                                    className="text-3xl font-semibold text-center text-gray-900"
-                                    initial={{ opacity: 0, y: 10 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.2, duration: 0.6 }}
-                                    viewport={{ once: true }}
-                                >
-                                    {reg.title}
-                                </motion.h2>
+                    <motion.p
+                        className="text-gray-700 text-center"
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        transition={{ delay: 0.3, duration: 0.6 }}
+                        viewport={{ once: true }}
+                    >
+                        {preRegistration.description}
+                    </motion.p>
 
-                                <motion.p
-                                    className="text-gray-700 text-center"
-                                    initial={{ opacity: 0 }}
-                                    whileInView={{ opacity: 1 }}
-                                    transition={{ delay: 0.3, duration: 0.6 }}
-                                    viewport={{ once: true }}
-                                >
-                                    {reg.description}
-                                </motion.p>
-
-                                <motion.div
-                                    className="text-center"
-                                    initial={{ scale: 0.9, opacity: 0 }}
-                                    whileInView={{ scale: 1, opacity: 1 }}
-                                    transition={{ delay: 0.4, type: "spring", stiffness: 100 }}
-                                    viewport={{ once: true }}
-                                >
-                                    {reg.href ? (
-                                        <a
-                                            href={reg.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-block px-10 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transform hover:-translate-y-1 transition"
-                                        >
-                                            {reg.buttonLabel}
-                                        </a>
-                                    ) : (
-                                        <span className="inline-block px-10 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg">
-                                            {reg.buttonLabel}
-                                        </span>
-                                    )}
-                                </motion.div>
-                            </>
-                        );
-                    })()}
+                    <motion.div
+                        className="text-center"
+                        initial={{ scale: 0.9, opacity: 0 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: 0.4, type: "spring", stiffness: 100 }}
+                        viewport={{ once: true }}
+                    >
+                        <a
+                            href={preRegistration.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block px-10 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transform hover:-translate-y-1 transition"
+                        >
+                            {preRegistration.buttonLabel}
+                        </a>
+                    </motion.div>
                 </motion.div>
             </section>
 
@@ -353,7 +324,7 @@ export default function HomePage() {
                     transition={{ duration: 0.8 }}
                     viewport={{ once: true }}
                 >
-                    Our Sponsors
+                    Past Sponsors (2026)
                 </motion.h2>
                 <motion.div
                     className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8 justify-center items-center"
@@ -365,9 +336,9 @@ export default function HomePage() {
                     }}
                     viewport={{ once: true }}
                 >
-                    { sponsors.map(({ name, logoSrc }, index) => {
-                        const isLast = index === sponsors.length - 1
-                        const isOdd = sponsors.length % 2 !== 0
+                    { pastSponsors.map(({ name, logoSrc }, index) => {
+                        const isLast = index === pastSponsors.length - 1
+                        const isOdd = pastSponsors.length % 2 !== 0
                         const shouldCenterLast = isLast && isOdd
 
                         return (
@@ -400,8 +371,8 @@ export default function HomePage() {
                 <h2 className="text-3xl font-semibold mb-4">Contact Us</h2>
                 <p className="text-gray-700">
                     For inquiries, please email us at {" "}
-                    <a href="mailto:math_tournament@virginia.edu" className="text-blue-600 hover:underline">
-                        math_tournament@virginia.edu
+                    <a href="mailto:UVAMT@virginia.edu" className="text-blue-600 hover:underline">
+                        UVAMT@virginia.edu
                     </a>
                     .
                 </p>

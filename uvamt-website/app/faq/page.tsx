@@ -3,11 +3,12 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { event } from "@/data/event";
 
 const faqList = [
     {
         q: "When and where will the contest be hosted?",
-        a: "The contest will be hosted in person at the University of Virginia on March 14, 2026 on UVA’s historic grounds.",
+        a: `The contest will be hosted in person at the University of Virginia on ${event.date} on UVA’s historic grounds.`,
     },
     {
         q: "Who is eligible?",
@@ -19,7 +20,7 @@ const faqList = [
     },
     {
         q: "What happens if a team member can no longer attend?",
-        a: "No problem! You can update your registration at any time using the edit link provided in your confirmation email. You can also email us directly and we'll be happy to help."
+        a: "Please email UVAMT@virginia.edu if your team changes, and we'll be happy to help."
     },
     {
         q: "Are there prizes?",
@@ -31,7 +32,7 @@ const faqList = [
     },
     {
         q: "When is the registration deadline?",
-        a: "Registration closes February 21, 2026. Late registration may be accepted if space remains.",
+        a: "The registration deadline is to be announced. Pre-registration is open now.",
     },
 ];
 

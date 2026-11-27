@@ -1,10 +1,16 @@
-// app/sponsors/page.tsx
 "use client";
 
-import React, { useMemo, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Image from "next/image";
-import { Sponsor, sponsors } from "@/data/sponsors";
+import { Sponsor, pastSponsors } from "@/data/sponsors";
+
+const sponsorsByTier = {
+    gold: pastSponsors.filter((s) => s.tier === "gold"),
+    silver: pastSponsors.filter((s) => s.tier === "silver"),
+    bronze: pastSponsors.filter((s) => s.tier === "bronze"),
+    none: pastSponsors.filter((s) => s.tier === "none"),
+};
 
 const collapseVariants: Variants = {
     closed: { height: 0, opacity: 0 },
@@ -92,14 +98,7 @@ function TierSection({
 }
 
 export default function SponsorsPage() {
-    const { gold, silver, bronze, none } = useMemo(() => {
-        return {
-            gold: sponsors.filter((s) => s.tier === "gold"),
-            silver: sponsors.filter((s) => s.tier === "silver"),
-            bronze: sponsors.filter((s) => s.tier === "bronze"),
-            none: sponsors.filter((s) => s.tier === "none"),
-        };
-    }, []);
+    const { gold, silver, bronze, none } = sponsorsByTier;
 
     return (
         <>
@@ -121,7 +120,7 @@ export default function SponsorsPage() {
                         transition={{ duration: 0.8 }}
                         viewport={{ once: true }}
                     >
-                        Our Sponsors
+                        Past Sponsors (2026)
                     </motion.h1>
                     <motion.p
                         className="relative inline-block overflow-hidden text-lg md:text-xl font-semibold tracking-wide text-white"
@@ -161,7 +160,7 @@ export default function SponsorsPage() {
                         }}
                         transition={{ duration: 0.6 }}
                     >
-                        Thank you to all of our sponsors.
+                        Thank you to our 2026 sponsors.
                     </motion.h2>
                     <motion.p
                         className="text-gray-200 leading-relaxed"
@@ -171,8 +170,7 @@ export default function SponsorsPage() {
                         }}
                         transition={{ duration: 0.6 }}
                     >
-                        The University of Virginia Math Tournament (UVAMT) is only possible thanks to the
-                        contributions of our sponsors. We&apos;d like to give a shout-out to everyone who makes UVAMT a reality.
+                        The University of Virginia Math Tournament thanks the organizations that supported UVAMT in 2026.
                     </motion.p>
                 </div>
             </motion.section>

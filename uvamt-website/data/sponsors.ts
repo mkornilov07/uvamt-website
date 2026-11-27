@@ -7,7 +7,7 @@ export interface Sponsor {
     tier: SponsorTier;
 }
 
-export const sponsors: Sponsor[] = [
+export const pastSponsors: Sponsor[] = [
     {
         name: "Jane Street",
         logoSrc: "/sponsors/janestreet_logo.png",
