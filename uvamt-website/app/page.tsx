@@ -97,14 +97,8 @@ export default function HomePage() {
                 </div>
             </motion.section>
 
-            <section className="bg-white px-4 py-12" aria-labelledby="photos-heading">
+            <section className="bg-white px-4 py-12" aria-label="Photos from the 2026 tournament">
                 <div className="mx-auto max-w-5xl">
-                    <div className="mb-6 text-center">
-                        <h2 id="photos-heading" className="text-3xl font-semibold text-gray-900">
-                            Moments from UVAMT 2026
-                        </h2>
-                        <p className="mt-2 text-gray-700">Scenes from the tournament at UVA.</p>
-                    </div>
                     <div className="grid gap-4 md:grid-cols-5 md:grid-rows-[repeat(2,220px)]">
                         <div className="relative h-64 overflow-hidden rounded-lg shadow-lg md:col-span-3 md:row-span-2 md:h-full">
                             <Image
