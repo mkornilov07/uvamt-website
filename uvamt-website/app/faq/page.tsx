@@ -32,7 +32,7 @@ const faqList = [
     },
     {
         q: "When is the registration deadline?",
-        a: "The registration deadline is to be announced. Pre-registration is open now.",
+        a: "The registration deadline is to be announced. Registration is open now.",
     },
 ];
 

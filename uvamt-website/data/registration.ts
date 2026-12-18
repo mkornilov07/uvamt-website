@@ -1,9 +1,9 @@
 import { event } from "./event";
 
-export const preRegistration = {
-    title: "Pre-register for UVAMT 2027",
+export const registration = {
+    title: "Registration is open for UVAMT 2027",
     description:
-        `The tournament will be held on ${event.date}. Share your interest through the pre-registration form; more details will follow.`,
-    buttonLabel: "Pre-register",
-    href: "https://forms.gle/hRh93Fg3Cfsi5n619",
+        `Join us on ${event.date} at the University of Virginia. Registration is open now.`,
+    buttonLabel: "Register Now",
+    href: "https://forms.gle/L5HsfiDQzyJofbgT6",
 } as const;

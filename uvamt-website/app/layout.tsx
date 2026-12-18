@@ -10,7 +10,7 @@ import "./globals.css";
 
 const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/register", label: "Pre-register" },
+    { href: "/register", label: "Register" },
     { href: "/sponsors", label: "Sponsors" },
     { href: "/team", label: "Team" },
     { href: "/faq", label: "FAQ" },

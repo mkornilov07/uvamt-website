@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { event } from "@/data/event";
-import { preRegistration } from "@/data/registration";
+import { registration } from "@/data/registration";
 
 export default function RegisterPage() {
     return (
@@ -95,16 +95,16 @@ export default function RegisterPage() {
                 >
                     <div className="bg-white shadow-lg rounded-lg p-8">
                         <h2 className="text-3xl font-semibold mb-4 text-gray-900">
-                            {preRegistration.title}
+                            {registration.title}
                         </h2>
-                        <p className="text-gray-700 mb-6">{preRegistration.description}</p>
+                        <p className="text-gray-700 mb-6">{registration.description}</p>
                         <a
-                            href={preRegistration.href}
+                            href={registration.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-7 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transform hover:-translate-y-1 transition inline-block"
                         >
-                            {preRegistration.buttonLabel}
+                            {registration.buttonLabel}
                         </a>
                     </div>
                 </motion.section>

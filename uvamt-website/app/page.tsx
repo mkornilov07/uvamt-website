@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { event } from "@/data/event";
 import { pastSponsors } from "@/data/sponsors";
-import { preRegistration } from "@/data/registration";
+import { registration } from "@/data/registration";
 
 
 export default function HomePage() {
@@ -96,6 +96,46 @@ export default function HomePage() {
                     </motion.p>
                 </div>
             </motion.section>
+
+            <section className="bg-white px-4 py-12" aria-labelledby="photos-heading">
+                <div className="mx-auto max-w-5xl">
+                    <div className="mb-6 text-center">
+                        <h2 id="photos-heading" className="text-3xl font-semibold text-gray-900">
+                            Moments from UVAMT 2026
+                        </h2>
+                        <p className="mt-2 text-gray-700">Scenes from the tournament at UVA.</p>
+                    </div>
+                    <div className="grid gap-4 md:grid-cols-5 md:grid-rows-[repeat(2,220px)]">
+                        <div className="relative h-64 overflow-hidden rounded-lg shadow-lg md:col-span-3 md:row-span-2 md:h-full">
+                            <Image
+                                src="/home/2026-audience.webp"
+                                alt="Contestants listening together during the 2026 tournament"
+                                fill
+                                sizes="(max-width: 768px) 100vw, 60vw"
+                                className="object-cover"
+                            />
+                        </div>
+                        <div className="relative h-64 overflow-hidden rounded-lg shadow-lg md:col-span-2 md:h-full">
+                            <Image
+                                src="/home/2026-contestants.webp"
+                                alt="Three contestants smiling with problem sheets at the 2026 tournament"
+                                fill
+                                sizes="(max-width: 768px) 100vw, 40vw"
+                                className="object-cover"
+                            />
+                        </div>
+                        <div className="relative h-64 overflow-hidden rounded-lg shadow-lg md:col-span-2 md:h-full">
+                            <Image
+                                src="/home/2026-winners.webp"
+                                alt="Award winners holding medals and trophies at the 2026 tournament"
+                                fill
+                                sizes="(max-width: 768px) 100vw, 40vw"
+                                className="object-cover"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             {/* Past Winners CTA */}
             <motion.section
@@ -289,7 +329,7 @@ export default function HomePage() {
                 </div>
             </section>
 
-            {/* Pre-registration */}
+            {/* Registration */}
             <section id="register" className="py-12 bg-gray-50 px-4">
                 <motion.div
                     className="max-w-xl mx-auto bg-white shadow-lg rounded-lg p-8 space-y-6"
@@ -305,7 +345,7 @@ export default function HomePage() {
                         transition={{ delay: 0.2, duration: 0.6 }}
                         viewport={{ once: true }}
                     >
-                        {preRegistration.title}
+                        {registration.title}
                     </motion.h2>
 
                     <motion.p
@@ -315,7 +355,7 @@ export default function HomePage() {
                         transition={{ delay: 0.3, duration: 0.6 }}
                         viewport={{ once: true }}
                     >
-                        {preRegistration.description}
+                        {registration.description}
                     </motion.p>
 
                     <motion.div
@@ -326,12 +366,12 @@ export default function HomePage() {
                         viewport={{ once: true }}
                     >
                         <a
-                            href={preRegistration.href}
+                            href={registration.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-block px-10 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transform hover:-translate-y-1 transition"
                         >
-                            {preRegistration.buttonLabel}
+                            {registration.buttonLabel}
                         </a>
                     </motion.div>
                 </motion.div>
