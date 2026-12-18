@@ -25,14 +25,13 @@ export const winners: YearResults[] = [
             {
                 place: 1,
                 members: ["Alex Chen", "Andrew Wang", "Eric Chen", "Michael Znachonok", "Nate Paul"],
-                imageSrc: "/winners/2025/team1.jpg",
             },
         ],
         individual: [
-            { place: 1, name: "Nate Paul",          imageSrc: "/winners/2025/individual1.jpg" },
-            { place: 2, name: "Alex Chen",           imageSrc: "/winners/2025/individual2.jpg" },
-            { place: 3, name: "Daron Chen",          imageSrc: "/winners/2025/individual3.jpg" },
-            { place: 4, name: "Michael Znachonok",   imageSrc: "/winners/2025/individual4.jpg" },
+            { place: 1, name: "Nate Paul" },
+            { place: 2, name: "Alex Chen" },
+            { place: 3, name: "Daron Chen" },
+            { place: 4, name: "Michael Znachonok" },
         ],
     },
     {
