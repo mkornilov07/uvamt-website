@@ -138,14 +138,16 @@ export default function TeamPage() {
             <section className="bg-white">
                 <div className="max-w-5xl mx-auto px-4 py-10 space-y-12">
                     {teams.map(({ year, members }) => (
-                        <div key={year}>
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900">{year} Team</h2>
+                        <details key={year} open={year === 2027} className="group">
+                            <summary className="cursor-pointer group-open:mb-6">
+                                <h2 className="inline text-3xl font-bold text-gray-900">{year} Team</h2>
+                            </summary>
                             <div className="space-y-6">
                                 {members.map((member) => (
                                     <TeamRow key={member.name} member={member}/>
                                 ))}
                             </div>
-                        </div>
+                        </details>
                     ))}
                 </div>
             </section>
