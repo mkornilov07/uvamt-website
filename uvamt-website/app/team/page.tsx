@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { team, TeamMember } from "@/data/team";
+import { teams, TeamMember } from "@/data/team";
 
 function TeamRow({ member }: { member: TeamMember }) {
     return (
@@ -52,12 +52,6 @@ function TeamRow({ member }: { member: TeamMember }) {
                 </p>
 
                 <div className="mt-5 h-[3px] w-20 bg-blue-600" />
-
-                {member.bio && (
-                    <p className="mt-5 text-base text-gray-700 leading-relaxed">
-                        {member.bio}
-                    </p>
-                )}
             </motion.div>
         </motion.div>
     );
@@ -142,21 +136,17 @@ export default function TeamPage() {
             </motion.section>
 
             <section className="bg-white">
-                <div className="max-w-5xl mx-auto px-4 py-10 space-y-6">
-                    <motion.div
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{once: true}}
-                        variants={{
-                            hidden: {},
-                            visible: {transition: {staggerChildren: 0.08}},
-                        }}
-                        className="space-y-6"
-                    >
-                        {team.map((m) => (
-                            <TeamRow key={m.name} member={m}/>
-                        ))}
-                    </motion.div>
+                <div className="max-w-5xl mx-auto px-4 py-10 space-y-12">
+                    {teams.map(({ year, members }) => (
+                        <div key={year}>
+                            <h2 className="mb-6 text-3xl font-bold text-gray-900">{year} Team</h2>
+                            <div className="space-y-6">
+                                {members.map((member) => (
+                                    <TeamRow key={member.name} member={member}/>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </section>
         </>
