@@ -47,6 +47,7 @@ export const teams: { year: number; members: TeamMember[] }[] = [
             { name: "Utkarsh Goyal", role: "Coordinator", imageSrc: "/team/utkarsh_goyal.jpg" },
             { name: "Isaac Assink", role: "Volunteer", imageSrc: "/team/isaac_assink.jpg" },
             { name: "Nate Bryerton", role: "Volunteer", imageSrc: "/team/nate_bryerton.jpg" },
+            { name: "Brendan Malaugh", role: "Volunteer", imageSrc: "/team/brendan_malaugh.jpg" },
         ],
     },
 ];
