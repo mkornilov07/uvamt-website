@@ -11,10 +11,10 @@ export const teams: { year: number; members: TeamMember[] }[] = [
             { name: "Liam Baird", role: "Coordinator", imageSrc: "/team/liam_baird.jpg" },
             { name: "Mikhail Kornilov", role: "Coordinator", imageSrc: "/team/mikhail_kornilov.jpg" },
             { name: "Isaac Assink", role: "Coordinator", imageSrc: "/team/isaac_assink.jpg" },
-            { name: "Tony Zhang", role: "Coordinator", imageSrc: "/team/tony_zhang.jpg" },
-            { name: "Alex Smith", role: "Coordinator", imageSrc: "/team/alex_smith.png" },
+            { name: "Tony Zhang", role: "Officer", imageSrc: "/team/tony_zhang.jpg" },
+            { name: "Alex Smith", role: "Officer", imageSrc: "/team/alex_smith.png" },
             { name: "Eric Zeng", role: "Design Director", imageSrc: "/team/eric_zeng.jpg" },
-            { name: "Jeffrey Yin", role: "Coordinator", imageSrc: "/team/jeffrey_yin.png" },
+            { name: "Jeffrey Yin", role: "Officer", imageSrc: "/team/jeffrey_yin.png" },
         ],
     },
     {
