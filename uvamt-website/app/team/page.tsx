@@ -16,7 +16,7 @@ function TeamRow({ member }: { member: TeamMember }) {
         >
             {/* LEFT: IMAGE (prominent, edge-to-edge vertically) */}
             <motion.div
-                className="relative w-full h-[340px] md:h-[340px] overflow-hidden"
+                className="relative w-full h-[340px] md:h-[340px]"
                 initial={{ scale: 1.04 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
@@ -27,7 +27,8 @@ function TeamRow({ member }: { member: TeamMember }) {
                     alt={member.name}
                     fill
                     sizes="(max-width: 768px) 100vw, 420px"
-                    className={`object-cover ${member.imageClassName ?? ""}`}
+                    unoptimized={member.unoptimized}
+                    className="object-cover"
                 />
             </motion.div>
 
