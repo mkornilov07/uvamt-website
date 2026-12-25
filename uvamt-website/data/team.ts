@@ -3,7 +3,16 @@ export interface TeamMember {
     role: string;
     imageSrc: string;
     imageClassName?: string;
+    imageSizes?: string;
+    imageQuality?: number;
 }
+
+const jacobPhoto = {
+    imageSrc: "/team/jacob_ezieme.jpg",
+    imageClassName: "scale-[5] origin-[60%_54%]",
+    imageSizes: "2160px",
+    imageQuality: 90,
+};
 
 export const teams: { year: number; members: TeamMember[] }[] = [
     {
@@ -16,7 +25,7 @@ export const teams: { year: number; members: TeamMember[] }[] = [
             { name: "Alex Smith", role: "Officer", imageSrc: "/team/alex_smith.png" },
             { name: "Eric Zeng", role: "Design Director", imageSrc: "/team/eric_zeng.jpg" },
             { name: "Jeffrey Yin", role: "Officer", imageSrc: "/team/jeffrey_yin.png" },
-            { name: 'Jacob "Negationist" Ezieme', role: "Officer", imageSrc: "/team/jacob_ezieme.jpg", imageClassName: "scale-[5] origin-[60%_54%]" },
+            { name: 'Jacob "Negationist" Ezieme', role: "Officer", ...jacobPhoto },
         ],
     },
     {
@@ -36,7 +45,7 @@ export const teams: { year: number; members: TeamMember[] }[] = [
             { name: "Alex Smith", role: "Volunteer", imageSrc: "/team/alex_smith.png" },
             { name: "Nate Bryerton", role: "Volunteer", imageSrc: "/team/nate_bryerton.jpg" },
             { name: "Vasilisa Sergienko", role: "Volunteer", imageSrc: "/team/vasilisa_sergienko.jpg" },
-            { name: 'Jacob "Negationist" Ezieme', role: "Volunteer", imageSrc: "/team/jacob_ezieme.jpg", imageClassName: "scale-[5] origin-[60%_54%]" },
+            { name: 'Jacob "Negationist" Ezieme', role: "Volunteer", ...jacobPhoto },
         ],
     },
     {
