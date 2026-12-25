@@ -26,8 +26,7 @@ function TeamRow({ member }: { member: TeamMember }) {
                     src={member.imageSrc}
                     alt={member.name}
                     fill
-                    sizes={member.imageSizes ?? "(max-width: 768px) 100vw, 420px"}
-                    quality={member.imageQuality}
+                    sizes="(max-width: 768px) 100vw, 420px"
                     className={`object-cover ${member.imageClassName ?? ""}`}
                 />
             </motion.div>
